@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f8">
+<title>Fuel Sales Calculator</title>
+<style>
+:root{color-scheme:light;--bg:#f3f4f8;--card:#fff;--ink:#202432;--muted:#858b99;--line:#e7e9ef;--purple:#7056d8;--purple-soft:#f0edff;--green:#198754;--green-soft:#eaf7ef;--orange:#d97706;--orange-soft:#fff4e5;--shadow:0 8px 24px rgba(29,35,55,.07);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#fff 0,var(--bg) 62%);color:var(--ink);font-variant-numeric:tabular-nums}
+button,input{font:inherit}button{cursor:pointer}
+.sticky{position:sticky;top:0;z-index:5;padding:12px max(14px,calc((100vw - 1120px)/2));background:rgba(247,248,251,.94);backdrop-filter:blur(14px);border-bottom:1px solid #e6e8ee;box-shadow:0 4px 18px rgba(30,35,50,.04)}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1120px;margin:auto}.brand{font-weight:800;letter-spacing:-.5px;font-size:18px}.brand span{color:var(--purple)}
+.prices{display:flex;gap:9px;align-items:center}.pricebox{background:white;border:1px solid var(--line);border-radius:12px;padding:7px 10px;min-width:116px;box-shadow:0 2px 7px rgba(20,25,40,.03)}.pricebox label{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.7px}.pricefield{display:flex;align-items:center;gap:4px;font-size:17px;font-weight:750}.pricefield input{width:75px;border:0;outline:0;background:transparent;font-weight:750;font-size:17px;color:var(--ink);padding:0;min-width:0}.pricefield input:disabled{color:#9ca1ac}
+.totals{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:1120px;margin:10px auto 0}.total{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;box-shadow:0 2px 7px rgba(20,25,40,.025);display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}.total .k{font-size:11px;color:var(--muted);font-weight:750}.total .v{font-size:clamp(17px,2.4vw,23px);font-weight:850;letter-spacing:-.6px;white-space:nowrap}.total .unit{font-size:11px;color:var(--muted);font-weight:600;margin-left:4px}.total.money .v{color:var(--green)}.total.ms .v{color:var(--green)}.total.hsd .v{color:#b96b16}
+.controls{max-width:1120px;margin:10px auto 0;display:flex;align-items:center;justify-content:space-between;gap:10px}.toggles{display:flex;align-items:center;gap:14px}.toggle{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#5d6371;white-space:nowrap}.switch{appearance:none;width:35px;height:20px;border-radius:99px;background:#c9cdd6;position:relative;margin:0;transition:.2s;cursor:pointer}.switch:before{content:"";position:absolute;width:14px;height:14px;left:3px;top:3px;border-radius:50%;background:white;box-shadow:0 1px 3px #0002;transition:.2s}.switch:checked{background:var(--purple)}.switch:checked:before{transform:translateX(15px)}
+.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.smallbtn{border:1px solid var(--line);background:#fff;color:#5c6270;border-radius:9px;padding:7px 10px;font-size:11px;font-weight:750}.smallbtn:active{transform:scale(.97)}.smallbtn.primary{background:var(--purple-soft);border-color:#e1dbff;color:var(--purple)}
+main{max-width:1120px;margin:18px auto 30px;padding:0 14px}.pumps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.pump{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:14px;box-shadow:var(--shadow);transition:transform .16s,box-shadow .16s}.pump:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(29,35,55,.1)}.pumphead{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}.pumphead h2{font-size:12px;letter-spacing:1px;color:#777e8d;margin:0;font-weight:850;text-transform:uppercase}.pumphead .hint{font-size:10px;color:#a1a6b1}
+.fuels{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fuel{border:1px solid var(--line);border-radius:13px;overflow:hidden;min-width:0}.fuel.ms{border-left:4px solid #24a36a}.fuel.hsd{border-left:4px solid #e49a3c}.fuelhead{padding:9px 10px 7px;display:flex;align-items:center;justify-content:space-between;background:#fbfcfd}.fuelname{font-size:12px;font-weight:850;letter-spacing:.6px}.ms .fuelname{color:var(--green)}.hsd .fuelname{color:#b96b16}.fuelprice{font-size:10px;color:var(--muted);font-weight:700}.readings{padding:9px 10px 10px;display:grid;grid-template-columns:1fr;gap:7px}.reading{width:100%;min-width:0;border:1px solid #dfe2e9;background:#fafbfc;border-radius:9px;padding:10px 8px;font-size:16px;line-height:1.2;font-weight:700;color:#252a36;outline:none;transition:.15s}.reading:focus,.pricefield input:focus{outline:2px solid #a99af0;outline-offset:2px;background:white}.reading:disabled{background:#f2f3f6;color:#a0a5af;border-color:#eceef2}.reading::placeholder{color:#b0b5c0;font-weight:500}.result{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;background:#fafbfc;border-top:1px solid var(--line)}.litres{font-size:11px;color:#8a909c;font-weight:700}.amount{font-size:17px;font-weight:850;white-space:nowrap}.ms .amount{color:var(--green)}.hsd .amount{color:#c47a22}.empty{font-size:12px;color:#9da3ae}
+.bottomrow{display:flex;justify-content:center;margin:17px 0 8px}.reset{border:1px solid #e5e0fa;background:#f3f0ff;color:#6650c7;padding:10px 20px;border-radius:11px;font-weight:800;font-size:12px}.note{text-align:center;color:#a0a5af;font-size:10px;margin-top:12px}.locked{opacity:.58;filter:saturate(.65)}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,12px);opacity:0;pointer-events:none;background:#252a36;color:white;padding:10px 15px;border-radius:10px;font-size:12px;box-shadow:var(--shadow);transition:.2s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){.sticky{padding:10px 10px}.topline{align-items:flex-start;flex-direction:column;gap:8px}.prices{width:100%}.pricebox{flex:1}.totals{gap:6px}.total{padding:8px 8px;display:block}.total .k{display:block;margin-bottom:2px}.total .v{font-size:18px}.controls{align-items:flex-start}.toggles{gap:10px}.toggle{font-size:11px;gap:5px}.actions{gap:4px}.smallbtn{padding:7px 8px;font-size:10px}main{margin-top:13px}.pumps{grid-template-columns:1fr;gap:11px}.pump{padding:12px}.pump:hover{transform:none}}
+@media(max-width:380px){.brand{font-size:16px}.pricebox{min-width:0;padding:6px 8px}.pricefield input{width:58px;font-size:16px}.controls{flex-wrap:wrap}.toggles{width:100%;justify-content:space-between}.actions{width:100%;justify-content:flex-start}.total .v{font-size:16px}.switch{width:31px;height:18px}.switch:before{width:12px;height:12px}.switch:checked:before{transform:translateX(13px)}.readings{gap:5px;padding:8px}.reading{padding:10px 6px;font-size:16px}}
+</style>
+</head>
+<body>
+<header class="sticky">
+ <div class="topline">
+  <div class="brand">FUEL <span>SALES</span> / DAILY TOTAL</div>
+  <div class="prices">
+   <div class="pricebox"><label for="msPrice">MS PRICE / LITRE</label><div class="pricefield">₹ <input id="msPrice" type="number" inputmode="decimal" min="0" step=".01" value="122.99" aria-label="MS price per litre"></div></div>
+   <div class="pricebox"><label for="hsdPrice">HSD PRICE / LITRE</label><div class="pricefield">₹ <input id="hsdPrice" type="number" inputmode="decimal" min="0" step=".01" value="108.3" aria-label="HSD price per litre"></div></div>
+  </div>
+ </div>
+ <div class="totals">
+  <div class="total ms"><span class="k">MS TOTAL</span><span><span class="v" id="msTotal">₹0.00</span><span class="unit" id="msLitres">0.00 L</span></span></div>
+  <div class="total hsd"><span class="k">HSD TOTAL</span><span><span class="v" id="hsdTotal">₹0.00</span><span class="unit" id="hsdLitres">0.00 L</span></span></div>
+  <div class="total money"><span class="k">GRAND TOTAL</span><span><span class="v" id="grandTotal">₹0.00</span><span class="unit" id="grandLitres">0.00 L</span></span></div>
+ </div>
+ <div class="controls">
+  <div class="toggles">
+   <label class="toggle">Edit prices <input class="switch" id="editPrices" type="checkbox" aria-label="Edit prices"></label>
+   <label class="toggle">Edit readings <input class="switch" id="editReadings" type="checkbox" checked aria-label="Edit readings"></label>
+  </div>
+  <div class="actions">
+   <button class="smallbtn" id="exportBtn" type="button">Export data</button>
+   <button class="smallbtn" id="importBtn" type="button">Import data</button>
+   <input id="importFile" type="file" accept="application/json,.json" hidden>
+  </div>
+ </div>
+</header>
+<main>
+ <section class="pumps" id="pumps">
+  <article class="pump" data-pump="0"><div class="pumphead"><h2>Pump 1</h2><span class="hint">METER READINGS</span></div><div class="fuels">
+   <section class="fuel ms" data-fuel="ms"><div class="fuelhead"><span class="fuelname">MS</span><span class="fuelprice" id="p-ms-0">₹122.99 / L</span></div><div class="readings"><input class="reading" data-index="0" type="number" inputmode="decimal" step="any" placeholder="Reading 1" aria-label="Pump 1 MS first meter reading"><input class="reading" data-index="1" type="number" inputmode="decimal" step="any" placeholder="Reading 2" aria-label="Pump 1 MS second meter reading"></div><div class="result"><span class="litres" id="l-ms-0">0.00 L</span><span class="amount" id="a-ms-0">₹0.00</span></div></section>
+   <section class="fuel hsd" data-fuel="hsd"><div class="fuelhead"><span class="fuelname">HSD</span><span class="fuelprice" id="p-hsd-0">₹108.3 / L</span></div><div class="readings"><input class="reading" data-index="2" type="number" inputmode="decimal" step="any" placeholder="Reading 1" aria-label="Pump 1 HSD first meter reading"><input class="reading" data-index="3" type="number" inputmode="decimal" step="any" placeholder="Reading 2" aria-label="Pump 1 HSD second meter reading"></div><div class="result"><span class="litres" id="l-hsd-0">0.00 L</span><span class="amount" id="a-hsd-0">₹0.00</span></div></section>
+  </div></article>
+  <article class="pump" data-pump="1"><div class="pumphead"><h2>Pump 2</h2><span class="hint">METER READINGS</span></div><div class="fuels">
+   <section class="fuel ms" data-fuel="ms"><div class="fuelhead"><span class="fuelname">MS</span><span class="fuelprice" id="p-ms-1">₹122.99 / L</span></div><div class="readings"><input class="reading" data-index="4" type="number" inputmode="decimal" step="any" placeholder="Reading 1" aria-label="Pump 2 MS first meter reading"><input class="reading" data-index="5" type="number" inputmode="decimal" step="any" placeholder="Reading 2" aria-label="Pump 2 MS second meter reading"></div><div class="result"><span class="litres" id="l-ms-1">0.00 L</span><span class="amount" id="a-ms-1">₹0.00</span></div></section>
+   <section class="fuel hsd" data-fuel="hsd"><div class="fuelhead"><span class="fuelname">HSD</span><span class="fuelprice" id="p-hsd-1">₹108.3 / L</span></div><div class="readings"><input class="reading" data-index="6" type="number" inputmode="decimal" step="any" placeholder="Reading 1" aria-label="Pump 2 HSD first meter reading"><input class="reading" data-index="7" type="number" inputmode="decimal" step="any" placeholder="Reading 2" aria-label="Pump 2 HSD second meter reading"></div><div class="result"><span class="litres" id="l-hsd-1">0.00 L</span><span class="amount" id="a-hsd-1">₹0.00</span></div></section>
+  </div></article>
+ </section>
+ <div class="bottomrow"><button class="reset" id="resetBtn" type="button">↻ &nbsp; Reset readings</button></div>
+ <div class="note">Changes save automatically on this browser and device · Export a backup before clearing browser data</div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id), inputs=[...document.querySelectorAll('.reading')];
+ const defaults={msPrice:122.99,hsdPrice:108.3,readings:Array(8).fill('')};
+ let state={...defaults,readings:[...defaults.readings]};
+ let storageOK=true,toastTimer;
+ const money=n=>'₹'+(Math.round((n+Number.EPSILON)*100)/100).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const litres=n=>(Math.round((n+Number.EPSILON)*100)/100).toFixed(2);
+ function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2200)}
+ function persist(){try{localStorage.setItem('fuelSalesCalculator.v1',JSON.stringify({msPrice:state.msPrice,hsdPrice:state.hsdPrice,readings:state.readings}));storageOK=true}catch(e){storageOK=false}}
+ function restore(){try{const raw=localStorage.getItem('fuelSalesCalculator.v1');if(!raw)return;const d=JSON.parse(raw);if(d&&Array.isArray(d.readings)&&d.readings.length===8){state.msPrice=validPrice(d.msPrice,122.99);state.hsdPrice=validPrice(d.hsdPrice,108.3);state.readings=d.readings.map(v=>v===''?'':validReading(v));}}catch(e){storageOK=false}}
+ function validPrice(v,fallback){const n=Number(v);return Number.isFinite(n)&&n>=0&&n<=100000? n:fallback}
+ function validReading(v){const n=Number(v);return Number.isFinite(n)&&n>=0&&n<=1e12?String(n):''}
+ function value(id){const n=Number($(id).value);return Number.isFinite(n)&&n>=0?n:0}
+ function render(syncInputs=false){
+  const ms=state.msPrice,hsd=state.hsdPrice;let sums={msL:0,hsdL:0,msM:0,hsdM:0};
+  if(syncInputs){inputs.forEach((el,i)=>{el.value=state.readings[i]});$('msPrice').value=ms;$('hsdPrice').value=hsd;}
+  for(let p=0;p<2;p++){
+   for(const fuel of ['ms','hsd']){
+    const base=p*4+(fuel==='ms'?0:2),a=Number(state.readings[base]),b=Number(state.readings[base+1]);
+    const l=state.readings[base]!==''&&state.readings[base+1]!==''?Math.max(0,b-a):0;
+    const price=fuel==='ms'?ms:hsd,amount=Math.round((l*price+Number.EPSILON)*100)/100;
+    $('l-'+fuel+'-'+p).textContent=litres(l)+' L';$('a-'+fuel+'-'+p).textContent=money(amount);
+    $('p-'+fuel+'-'+p).textContent=money(price)+' / L';
+    sums[fuel+'L']+=l;sums[fuel+'M']+=amount;
+   }
+  }
+  $('msLitres').textContent=litres(sums.msL)+' L';$('hsdLitres').textContent=litres(sums.hsdL)+' L';$('grandLitres').textContent=litres(sums.msL+sums.hsdL)+' L';
+  $('msTotal').textContent=money(sums.msM);$('hsdTotal').textContent=money(sums.hsdM);$('grandTotal').textContent=money(sums.msM+sums.hsdM);
+  $('msPrice').disabled=!$('editPrices').checked;$('hsdPrice').disabled=!$('editPrices').checked;
+  inputs.forEach(el=>el.disabled=!$('editReadings').checked);
+ }
+ function changed(){persist();render(false)}
+ $('msPrice').addEventListener('input',e=>{state.msPrice=validPrice(e.target.value,0);changed()});
+ $('hsdPrice').addEventListener('input',e=>{state.hsdPrice=validPrice(e.target.value,0);changed()});
+ inputs.forEach((el,i)=>el.addEventListener('input',e=>{state.readings[i]=e.target.value===''?'':validReading(e.target.value);persist();render(false)}));
+ $('editPrices').addEventListener('change',render);$('editReadings').addEventListener('change',render);
+ function focusIndex(i){const next=inputs[(i+8)%8];if(next&&!next.disabled){next.focus();next.select()}}
+ inputs.forEach((el,i)=>el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();focusIndex(i+(e.shiftKey?-1:1))}}));
+ $('resetBtn').addEventListener('click',()=>{if(!confirm('Reset all eight meter readings to blank? Prices will not change.'))return;state.readings=Array(8).fill('');persist();render(true);focusIndex(0);toast('Meter readings reset')});
+ $('exportBtn').addEventListener('click',()=>{const payload={app:'Fuel Sales Calculator',version:1,exportedAt:new Date().toISOString(),msPrice:state.msPrice,hsdPrice:state.hsdPrice,readings:state.readings};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='fuel-sales-backup.json';a.click();URL.revokeObjectURL(url);toast('Backup exported')});
+ $('importBtn').addEventListener('click',()=>$('importFile').click());
+ $('importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const d=JSON.parse(await file.text());if(!d||!Array.isArray(d.readings)||d.readings.length!==8)throw Error('Invalid backup');state={msPrice:validPrice(d.msPrice,122.99),hsdPrice:validPrice(d.hsdPrice,108.3),readings:d.readings.map(validReading)};persist();render(true);toast('Backup imported successfully')}catch(err){toast('Could not import: invalid backup file')}finally{e.target.value=''}});
+ restore();render(true);
+ // Place the first reading field at the start of the tab order; it receives focus only on desktop.
+ if(matchMedia('(min-width: 701px)').matches && $('editReadings').checked) inputs[0].setAttribute('autofocus','');
+})();
+</script>
+</body>
+</html>
