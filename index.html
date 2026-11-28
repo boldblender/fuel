@@ -103,6 +103,80 @@ input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit
   white-space:nowrap;
 }
 
+
+/* Latest visual adjustments */
+:root{--hsd-blue:#2563eb}
+
+/* Summary cards: larger figures and stacked litres */
+.total .v{
+  font-size:clamp(15px,2.1vw,23px);
+  line-height:1.12;
+}
+.total.ms .v{color:var(--green)}
+.total.hsd .v{color:var(--hsd-blue)}
+.total.hsd .k{color:var(--hsd-blue)}
+.total.money .v{
+  color:#171717;
+  font-weight:950;
+}
+.total.money .k{
+  color:#171717;
+  font-weight:900;
+}
+
+/* HSD uses blue accents instead of yellow/orange */
+.fuel.hsd{border-left-color:var(--hsd-blue)}
+.hsd .fuelname{color:var(--hsd-blue)}
+.hsd .amount{color:var(--hsd-blue)}
+.fuel.hsd .fuelprice{color:var(--hsd-blue)}
+
+/* Make Pump 1 and Pump 2 fuel panels more compact */
+.pump{padding:10px}
+.pumphead{margin-bottom:7px}
+.fuelhead{padding:6px 8px 5px}
+.readings{padding:6px 8px 7px;gap:5px}
+.reading{padding:7px 7px;font-size:15px}
+.result{padding:6px 7px;gap:2px}
+
+/* Keep summary amounts above litres in all three total cards */
+.total{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:3px;
+  min-width:0;
+}
+.total>span:last-child{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:flex-start;
+  gap:2px;
+  min-width:0;
+}
+.total .v{
+  display:block;
+  max-width:100%;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+.total .unit{
+  display:block;
+  margin:0;
+  white-space:nowrap;
+}
+
+/* Preserve compact spacing on narrow screens */
+@media(max-width:700px){
+  .pump{padding:10px}
+  .pumphead{margin-bottom:6px}
+  .fuelhead{padding:6px 8px 5px}
+  .readings{padding:6px 8px 7px;gap:5px}
+  .reading{padding:7px 7px}
+  .total .v{font-size:clamp(14px,4vw,19px)}
+}
+
 </style>
 </head>
 <body>
